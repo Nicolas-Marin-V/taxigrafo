@@ -1,0 +1,126 @@
+:root {
+  /* Warm Nocturnal Christmas Taxi Palette (Single Source of Truth) */
+  --bg-app: #120e0b;
+  --bg-surface: #1b1511;
+  --bg-elevated: #271f19;
+  --bg-stage: #17120e;
+  --bg-dialogue: rgba(20, 15, 12, 0.90);
+
+  --text-primary: #f5efe6;
+  --text-secondary: #c4b5a2;
+  --text-inverse: #140f0b;
+
+  --accent-amber: #e6a23c;
+  --accent-emerald: #4cae6c;
+  --accent-crimson: #d9534f;
+  --accent-sky: #d99b52;
+
+  --border-subtle: rgba(212, 184, 148, 0.24);
+  --border-strong: rgba(230, 162, 60, 0.85);
+
+  /* Warm Zone Tints */
+  --zone-industrial: rgba(168, 107, 62, 0.14);
+  --zone-residential: rgba(76, 174, 108, 0.12);
+  --zone-downtown: rgba(230, 162, 60, 0.12);
+  --zone-suburbs: rgba(196, 181, 162, 0.10);
+
+  --dim-brightness: 0.55;
+}
+
+/* High Contrast Theme Override */
+[data-contrast="high"] {
+  --bg-app: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-elevated: #171717;
+  --bg-stage: #000000;
+  --bg-dialogue: #000000;
+
+  --text-primary: #ffffff;
+  --text-secondary: #f1f5f9;
+  --text-inverse: #000000;
+
+  --accent-amber: #ffd600;
+  --accent-emerald: #00ff88;
+  --accent-crimson: #ff4d4d;
+  --accent-sky: #ffea75;
+
+  --border-subtle: #ffffff;
+  --border-strong: #ffd600;
+
+  --zone-industrial: rgba(255, 140, 0, 0.14);
+  --zone-residential: rgba(0, 255, 136, 0.14);
+  --zone-downtown: rgba(255, 214, 0, 0.14);
+  --zone-suburbs: rgba(255, 255, 255, 0.10);
+
+  --dim-brightness: 0.85;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+html,
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+/* Cinematic Black Fade Curtain */
+.fade-curtain {
+  position: fixed;
+  inset: 0;
+  background-color: #000000;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease-in-out;
+}
+
+.fade-curtain.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* DDLC-style character focus directly on the scene (no boxy frames) */
+.sprite-figure {
+  transition: transform 240ms ease, filter 240ms ease, opacity 240ms ease;
+}
+
+.speaker-active {
+  filter: brightness(1) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));
+  transform: scale(1.03);
+  opacity: 1;
+}
+
+.speaker-dim {
+  filter: brightness(var(--dim-brightness));
+  transform: scale(0.97);
+  opacity: 0.92;
+}
+
+/* Warm floating VN dialogue box matching reference aesthetic */
+.vn-dialogue-box {
+  background-color: var(--bg-dialogue);
+  backdrop-filter: blur(8px);
+}
+
+/* Cozy warm streetlamp gradient backdrop placeholder */
+.warm-stage-backdrop {
+  background: radial-gradient(circle at 50% 25%, rgba(230, 162, 60, 0.16), transparent 60%),
+    linear-gradient(180deg, #1d1611 0%, #110d0a 100%);
+}
+
+.meter-readout {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

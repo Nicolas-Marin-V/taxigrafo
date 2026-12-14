@@ -1,0 +1,76 @@
+{
+  "tireEvent": {
+    "id": "event_flat_tire",
+    "afterLevelId": "level_2_prisa",
+    "zoneId": "suburbs",
+    "title": "Evento Crítico: Llanta Pinchada",
+    "bgPlaceholder": "./assets/img/bg/event_flat_tire.jpeg",
+    "lines": [
+      {
+        "speaker": "driver",
+        "mood": "worried",
+        "text": "¡PFFFT-CLACK! Maldición... justo al dejar a Rodrigo en Suburbios sentí un golpe seco en el eje trasero."
+      },
+      {
+        "speaker": "driver",
+        "mood": "worried",
+        "text": "Efectivamente: la llanta trasera derecha está rajada por un clavo oxidado. Todavía quedan dos carreras importantes antes de medianoche."
+      },
+      {
+        "speaker": "driver",
+        "mood": "neutral",
+        "text": "El taller nocturno de la esquina cobra $26 y tarda 18 minutos en cambiarla. Si sigo cojeando así sin repararla, ahorraré dinero pero dudo que el coche aguante el resto del turno..."
+      }
+    ],
+    "choices": [
+      {
+        "id": "repair",
+        "label": "Reparar la llanta ahora (-$26 · +18 min al reloj) — Podrás completar el turno.",
+        "action": "repair"
+      },
+      {
+        "id": "skip",
+        "label": "No repararla ($0 · Volver cojeando a la agencia antes de que reviente).",
+        "action": "skip"
+      }
+    ]
+  },
+  "endings": {
+    "happy": {
+      "id": "ending_happy",
+      "badge": "FINAL FELIZ · NAVIDAD CUMPLIDA",
+      "title": "El regalo bajo el árbol",
+      "bgPlaceholder": "./assets/img/bg/ending_happy.jpeg",
+      "speaker": "TÚ (TAXISTA)",
+      "lines": [
+        "Con el último billete en la mano estacionas frente a la juguetería diez minutos antes de que bajen la reja metálica.",
+        "Compras la caja envuelta en papel dorado que tu hija llevaba semanas señalando en el escaparate y manejas de vuelta a casa entre la escarcha.",
+        "Cuando abres la puerta, el árbol iluminado y su abrazo en pijama hacen que cada kilómetro de esta noche valga oro."
+      ]
+    },
+    "neutral": {
+      "id": "ending_neutral",
+      "badge": "FINAL NEUTRAL · MANOS VACÍAS",
+      "title": "Turno cumplido, meta incompleta",
+      "bgPlaceholder": "./assets/img/bg/ending_neutral.jpeg",
+      "speaker": "TÚ (TAXISTA)",
+      "lines": [
+        "Terminas el turno entero sin averías mecánicas y guardas el taxi en la agencia bajo las luces tenues de medianoche.",
+        "Cuentas las monedas y billetes sobre el salpicadero: trabajaste sin parar, pero no alcanzó para el regalo de la tienda.",
+        "Llegas a casa cansado con el corazón encogido; habrá abrazo y cena caliente, aunque mañana tocará explicar por qué Santa se retrasó."
+      ]
+    },
+    "bad": {
+      "id": "ending_bad",
+      "badge": "FINAL MALO · VARADO EN LA AGENCIA",
+      "title": "Solo en la noche del 23",
+      "bgPlaceholder": "./assets/img/bg/ending_bad.jpeg",
+      "speaker": "TÚ (TAXISTA)",
+      "lines": [
+        "Apenas avanzas tres manzanas cojeando sobre la llanta pinchada, la goma se deshace contra el asfalto helado.",
+        "La grúa remolca el taxi hasta el patio solitario de la agencia. Ya no hay forma de tomar otro pasajero ni de salir a tiempo.",
+        "Te quedas dormido en el asiento delantero con la radio apagada y los bolsillos a medias, viendo caer la escarcha tras el parabrisas."
+      ]
+    }
+  }
+}

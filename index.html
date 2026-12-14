@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es" data-contrast="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaxiGrafo: Nochebuena</title>
+
+  <!-- Central CSS Variables (Single Source of Truth) -->
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+
+  <!-- Tailwind CSS CDN wired to CSS Variables -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            app: 'var(--bg-app)',
+            surface: 'var(--bg-surface)',
+            elevated: 'var(--bg-elevated)',
+            stage: 'var(--bg-stage)',
+            txt: 'var(--text-primary)',
+            muted: 'var(--text-secondary)',
+            amberx: 'var(--accent-amber)',
+            emeraldx: 'var(--accent-emerald)',
+            crimsonx: 'var(--accent-crimson)',
+            skyx: 'var(--accent-sky)'
+          },
+          borderColor: {
+            subtle: 'var(--border-subtle)',
+            strong: 'var(--border-strong)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <script type="module" src="./src/ui/AppController.js"></script>
+</head>
+<body class="bg-app text-txt antialiased">
+  <div id="app-root" x-data="taxiGrafoApp" x-cloak class="min-h-screen flex flex-col relative">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:p-3 focus:bg-amberx focus:text-black font-bold" x-text="ui.skipToMain"></a>
+
+    <!-- Black Fade Transition Overlay -->
+    <div class="fade-curtain" :class="isFading ? 'is-active' : ''" aria-hidden="true"></div>
+
+    <!-- Top Warm Bar -->
+    <header class="bg-surface border-b border-subtle px-3 sm:px-5 py-2 z-20">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="font-black text-sm tracking-wide text-amberx" x-text="gameCfg.title"></span>
+          <span class="text-xs text-muted hidden sm:inline"
+            x-text="phase === 'tire_event' ? tireEventCfg.title : currentLevel ? currentLevel.title : gameCfg.subtitle"></span>
+        </div>
+
+        <div x-show="phase !== 'title'" class="flex flex-wrap items-center gap-2 text-xs">
+          <div class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle">
+            <span class="text-muted mr-1" x-text="`${ui.hud.clockLabel}:`"></span>
+            <span class="font-bold text-amberx meter-readout" x-text="clockFormatted"></span>
+          </div>
+          <div class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle">
+            <span class="text-muted mr-1" x-text="`${ui.hud.walletLabel}:`"></span>
+            <span class="font-bold text-emeraldx meter-readout"
+              x-text="`${gameCfg.currencySymbol}${wallet.toFixed(0)} / ${gameCfg.currencySymbol}${targetMoney}`"></span>
+          </div>
+          <div x-show="phase !== 'ending' && phase !== 'tire_event'" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle">
+            <span class="text-muted mr-1" x-text="`${ui.hud.meterFareLabel}:`"></span>
+            <span class="font-bold text-txt meter-readout" x-text="`${gameCfg.currencySymbol}${tripFare}`"></span>
+          </div>
+          <div x-show="phase !== 'ending' && phase !== 'tire_event'" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle">
+            <span class="text-muted mr-1" x-text="`${ui.hud.patienceLabel}:`"></span>
+            <span class="font-bold meter-readout"
+              :class="patience >= 60 ? 'text-emeraldx' : patience >= 35 ? 'text-amberx' : 'text-crimsonx'"
+              x-text="`${patience}%`"></span>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-1.5">
+          <button type="button" @click="decreaseFont()" :aria-label="ui.controls.fontDownLabel"
+            class="px-2 py-1 rounded-md bg-elevated border border-subtle text-xs font-bold hover:border-strong"
+            x-text="ui.controls.fontDown"></button>
+          <button type="button" @click="increaseFont()" :aria-label="ui.controls.fontUpLabel"
+            class="px-2 py-1 rounded-md bg-elevated border border-subtle text-xs font-bold hover:border-strong"
+            x-text="ui.controls.fontUp"></button>
+          <button type="button" @click="toggleContrast()" :aria-pressed="highContrast"
+            class="px-2.5 py-1 rounded-md border text-xs font-semibold"
+            :class="highContrast ? 'bg-amberx text-black border-strong' : 'bg-elevated text-txt border-subtle'"
+            x-text="ui.controls.contrastToggle"></button>
+          <button type="button" @click="toggleSound()" :aria-pressed="soundEnabled"
+            class="px-2.5 py-1 rounded-md bg-elevated border border-subtle text-xs font-semibold hover:border-strong"
+            x-text="soundEnabled ? ui.controls.soundOn : ui.controls.soundOff"></button>
+          <button type="button" x-show="phase !== 'title'" @click="restartShift()"
+            class="px-2.5 py-1 rounded-md bg-elevated border border-subtle text-xs font-semibold text-crimsonx hover:border-strong"
+            x-text="ui.controls.restart"></button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1 flex flex-col">
+
+      <!-- SCREEN 1: TITLE SCREEN -->
+      <section x-show="phase === 'title'" class="max-w-2xl w-full mx-auto my-auto p-4">
+        <div class="bg-surface border border-subtle rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-elevated border border-strong text-amberx text-xs font-bold tracking-wide mb-4" x-text="ui.titleScreen.badge"></span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-3" x-text="ui.titleScreen.headline"></h2>
+          <p class="text-base text-muted mb-6" x-text="ui.titleScreen.pitch"></p>
+
+          <div class="bg-elevated border border-subtle rounded-xl p-4 mb-6">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amberx mb-2" x-text="ui.titleScreen.howToTitle"></h3>
+            <ul class="space-y-2 text-sm text-txt list-disc pl-5">
+              <template x-for="(item, idx) in ui.titleScreen.howToItems" :key="idx">
+                <li x-text="item"></li>
+              </template>
+            </ul>
+          </div>
+
+          <button type="button" @click="startShift()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amberx text-black font-extrabold text-base hover:opacity-90 transition"
+            x-text="ui.titleScreen.startBtn"></button>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: WARM DDLC-STYLE VISUAL NOVEL SCENE -->
+      <section x-show="isVnScreen"
+        class="flex-1 relative flex flex-col justify-between warm-stage-backdrop overflow-hidden px-4 sm:px-8 pt-4 pb-5">
+
+        <!-- Dynamic Background Image (falls back to warm gradient if file not added yet) -->
+        <img :src="bgPlaceholderPath" alt="" aria-hidden="true"
+          class="absolute inset-0 w-full h-full object-cover opacity-85 pointer-events-none"
+          x-on:load="$el.style.display='block'"
+          x-on:error="$el.style.display='none'" />
+
+        <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 z-10">
+          <div class="px-3 py-1 rounded-full bg-surface/85 border border-subtle text-xs">
+            <span class="font-bold text-amberx" x-text="currentZone.name"></span>
+          </div>
+          <div class="px-3 py-1 rounded-full bg-surface/85 border border-subtle text-xs font-bold text-txt"
+            x-text="stageProgressLabel"></div>
+        </div>
+
+        <div class="max-w-5xl w-full mx-auto flex-1 grid gap-4 sm:gap-12 items-end pt-4 -mb-6 sm:-mb-10 z-10 pointer-events-none"
+          :class="phase === 'tire_event' ? 'grid-cols-1 justify-items-center' : 'grid-cols-2'">
+
+          <div class="sprite-figure flex flex-col items-center justify-end h-[250px] sm:h-[360px]"
+            :class="currentLine?.speaker === 'driver' ? 'speaker-active' : 'speaker-dim'">
+            <img :src="driverPlaceholderPath" :alt="placeholders.driverAsset.roleLabel"
+              class="max-h-full w-auto object-contain drop-shadow-2xl"
+              x-on:load="$el.style.display='block'; $el.nextElementSibling.style.display='none'"
+              x-on:error="$el.style.display='none'; $el.nextElementSibling.style.display='flex'" />
+            <div class="w-[220px] sm:w-[260px] h-full rounded-t-full bg-gradient-to-t from-surface/90 via-elevated/60 to-transparent border-t border-x border-subtle/50 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-amberx mb-1" x-text="placeholders.driverAsset.roleLabel"></span>
+              <span class="text-[11px] font-mono text-muted break-all" x-text="driverPlaceholderPath"></span>
+              <span class="text-[11px] text-skyx mt-1" x-text="`mood: ${currentLine?.speaker === 'driver' ? currentLine.mood : 'neutral'}`"></span>
+            </div>
+          </div>
+
+          <div x-show="phase !== 'tire_event'" class="sprite-figure flex flex-col items-center justify-end h-[250px] sm:h-[360px]"
+            :class="currentLine?.speaker === 'passenger' ? 'speaker-active' : 'speaker-dim'">
+            <img :src="passengerPlaceholderPath" :alt="currentLevel?.passenger?.name || ''"
+              class="max-h-full w-auto object-contain drop-shadow-2xl"
+              x-on:load="$el.style.display='block'; $el.nextElementSibling.style.display='none'"
+              x-on:error="$el.style.display='none'; $el.nextElementSibling.style.display='flex'" />
+            <div class="w-[220px] sm:w-[260px] h-full rounded-t-full bg-gradient-to-t from-surface/90 via-elevated/60 to-transparent border-t border-x border-subtle/50 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-emeraldx mb-1" x-text="currentLevel?.passenger?.name"></span>
+              <span class="text-[11px] font-mono text-muted break-all" x-text="passengerPlaceholderPath"></span>
+              <span class="text-[11px] text-skyx mt-1" x-text="`mood: ${currentLine?.speaker === 'passenger' ? currentLine.mood : 'neutral'}`"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-3xl w-full mx-auto relative z-20">
+          <div class="vn-dialogue-box border border-strong rounded-2xl p-4 sm:p-5 shadow-2xl">
+
+            <div x-show="phase !== 'trip_summary' && currentLine" class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-black tracking-wide text-black"
+                  :class="currentLine?.speaker === 'driver' ? 'bg-amberx' : 'bg-emeraldx'"
+                  x-text="speakerName"></span>
+                <span class="text-xs text-muted" x-text="speakerRole"></span>
+              </div>
+
+              <button x-show="!awaitingAttitude && !isTireAwaitingChoice" type="button" @click="advanceDialogue()"
+                class="px-4 py-1.5 rounded-lg bg-amberx text-black font-extrabold text-xs tracking-wide hover:opacity-90 transition"
+                x-text="isReadyToOpenMap ? ui.dialogue.openMapBtn : ui.dialogue.continueBtn"></button>
+            </div>
+
+            <p x-show="phase !== 'trip_summary' && currentLine"
+              class="text-base sm:text-lg leading-relaxed text-txt" x-text="currentLine?.text"></p>
+
+            <!-- Natural Dialogue Choices (No Archetype Tags) -->
+            <div x-show="phase === 'vn_stage_intro' && awaitingAttitude" class="space-y-2 mt-4 pt-3 border-t border-subtle">
+              <p class="text-xs font-bold uppercase tracking-wider text-muted" x-text="ui.dialogue.chooseAttitudePrompt"></p>
+              <div class="grid grid-cols-1 gap-2">
+                <template x-for="(att, idx) in attitudes" :key="att.id">
+                  <button type="button" @click="chooseAttitude(att.id)"
+                    class="text-left px-3.5 py-2.5 rounded-xl bg-elevated/90 border border-subtle hover:border-strong transition flex items-start gap-2.5">
+                    <span class="px-2 py-0.5 rounded bg-amberx text-black text-xs font-black shrink-0" x-text="idx + 1"></span>
+                    <span class="text-sm font-medium" x-text="att.label"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <!-- Flat Tire Critical Choices -->
+            <div x-show="phase === 'tire_event' && isTireAwaitingChoice" class="space-y-2 mt-4 pt-3 border-t border-subtle">
+              <p class="text-xs font-bold uppercase tracking-wider text-crimsonx" x-text="tireEventCfg.title"></p>
+              <div class="grid grid-cols-1 gap-2">
+                <template x-for="(ch, idx) in tireEventCfg.choices" :key="ch.id">
+                  <button type="button" @click="chooseTireAction(ch.action)"
+                    class="text-left px-3.5 py-3 rounded-xl bg-elevated/90 border transition flex items-start gap-2.5"
+                    :class="ch.action === 'repair' ? 'border-strong hover:bg-surface' : 'border-crimsonx hover:bg-surface'">
+                    <span class="px-2 py-0.5 rounded text-black text-xs font-black shrink-0"
+                      :class="ch.action === 'repair' ? 'bg-amberx' : 'bg-crimsonx'" x-text="idx + 1"></span>
+                    <span class="text-sm font-semibold" x-text="ch.label"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <!-- Trip Summary -->
+            <div x-show="phase === 'trip_summary' && tripSummary" class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-extrabold text-emeraldx" x-text="ui.summary.title"></h3>
+                  <p class="text-xs text-muted" x-text="currentLevel?.passenger?.name"></p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-elevated border border-strong text-amberx" x-text="summaryRatingLabel"></span>
+              </div>
+
+              <dl class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-sm bg-elevated/90 p-3 rounded-xl border border-subtle">
+                <div>
+                  <dt class="text-xs text-muted" x-text="ui.summary.fareRow"></dt>
+                  <dd class="font-bold meter-readout" x-text="`${gameCfg.currencySymbol}${tripSummary?.fare?.toFixed(2)}`"></dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-muted" x-text="ui.summary.tipRow"></dt>
+                  <dd class="font-bold text-emeraldx meter-readout" x-text="`+${gameCfg.currencySymbol}${tripSummary?.tip?.toFixed(2)}`"></dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-muted" x-text="ui.summary.totalTripRow"></dt>
+                  <dd class="font-extrabold text-amberx meter-readout" x-text="`${gameCfg.currencySymbol}${tripSummary?.total?.toFixed(2)}`"></dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-muted" x-text="ui.summary.timeRow"></dt>
+                  <dd class="font-semibold meter-readout" x-text="`${tripSummary?.tripMinutes} ${ui.map.minutesUnit}`"></dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-muted" x-text="ui.summary.optimalRefRow"></dt>
+                  <dd class="font-semibold meter-readout" x-text="`${tripSummary?.c1} ${ui.map.minutesUnit}`"></dd>
+                </div>
+              </dl>
+
+              <div class="flex justify-end">
+                <button type="button" @click="proceedSummary()"
+                  class="px-5 py-2 rounded-lg bg-amberx text-black font-extrabold text-xs tracking-wide hover:opacity-90"
+                  x-text="ui.summary.nextBtn"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: DEDICATED ZONE ROUTE-TRACING MAP SCREEN -->
+      <section x-show="phase === 'map_planning'" class="max-w-5xl w-full mx-auto p-3 sm:p-5 space-y-4 relative">
+        <div class="bg-surface border border-subtle rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-amberx" x-text="`${stageProgressLabel} · ${currentZone.name}`"></div>
+            <h2 class="text-lg sm:text-xl font-extrabold" x-text="ui.map.title"></h2>
+            <p class="text-xs text-muted" x-text="currentZone.description"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- 20-Second Countdown Timer -->
+            <div class="px-3.5 py-1.5 rounded-xl border text-sm font-black meter-readout"
+              :class="debugTimerFrozen ? 'bg-elevated border-skyx text-skyx' : planningSecondsLeft <= 6 ? 'bg-crimsonx text-black border-txt animate-pulse' : 'bg-elevated border-strong text-amberx'">
+              <span x-text="`${ui.hud.planningTimerLabel}: ${planningSecondsLeft}${ui.map.secondsUnit}`"></span>
+            </div>
+
+            <button type="button" @click="tuneRadio()"
+              class="px-4 py-2 rounded-xl font-bold text-xs transition"
+              :class="shouldHighlightRadio ? 'bg-amberx text-black ring-2 ring-amberx animate-pulse' : 'bg-elevated text-amberx border border-strong hover:bg-surface'">
+              <span x-text="`${ui.hud.radioBtn} (${ui.hud.radioCostHint})`"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Debug Tools Bar (Toggle via DEBUG_TOOLS.visible in AppController.js) -->
+        <div x-show="debugTools.visible" class="bg-elevated/80 border border-dashed border-amberx/60 rounded-xl px-3 py-2 flex flex-wrap items-center gap-2 text-xs">
+          <button x-show="debugTools.autoOptimal" type="button" @click="debugFillOptimal()"
+            class="px-2.5 py-1 rounded bg-surface border border-strong text-amberx font-bold hover:bg-app"
+            x-text="ui.debug.autoOptimalBtn"></button>
+          <button x-show="debugTools.freezeTimer" type="button" @click="debugToggleFreezeTimer()"
+            class="px-2.5 py-1 rounded bg-surface border border-subtle text-txt font-semibold hover:border-strong"
+            x-text="debugTimerFrozen ? ui.debug.freezeTimerOnBtn : ui.debug.freezeTimerOffBtn"></button>
+          <button x-show="debugTools.toggleMinutesCounter" type="button" @click="debugToggleMinutesCounter()"
+            class="px-2.5 py-1 rounded bg-surface border border-subtle text-txt font-semibold hover:border-strong"
+            x-text="debugShowMinutesCounter ? ui.debug.toggleMinOnBtn : ui.debug.toggleMinOffBtn"></button>
+        </div>
+
+        <!-- Clean Contextual Map Notices (No raw logs) -->
+        <div x-show="isTutorialLevel" class="bg-elevated border border-amberx/60 rounded-xl px-4 py-2 text-xs font-semibold text-amberx"
+          x-text="ui.map.tutorialHintBanner"></div>
+        <div x-show="shouldHighlightRadio" class="bg-elevated border border-strong rounded-xl px-4 py-2 text-xs font-semibold text-amberx"
+          x-text="ui.map.radioTipPrompt"></div>
+        <div x-show="isAbuseAllowed" class="bg-elevated border border-subtle rounded-xl px-4 py-2 text-xs text-emeraldx font-semibold"
+          x-text="ui.map.abuseAllowedHint"></div>
+        <div x-show="isNearClockLimit" class="bg-elevated border border-crimsonx rounded-xl px-4 py-2 text-xs text-crimsonx font-bold"
+          x-text="ui.map.clockLimitWarning"></div>
+        <div x-show="lastMapAlert" class="bg-surface border border-crimsonx rounded-xl px-4 py-2 text-xs font-bold text-crimsonx"
+          x-text="lastMapAlert"></div>
+
+        <!-- SVG Graph Canvas -->
+        <div class="bg-surface border border-subtle rounded-2xl p-3 sm:p-4 shadow-xl space-y-3">
+          <div class="rounded-xl overflow-hidden border border-subtle bg-app">
+            <svg x-ref="routeMapSvg" viewBox="0 0 800 400" class="w-full h-auto block" role="img" :aria-label="ui.map.title"></svg>
+          </div>
+
+          <div class="bg-elevated border border-subtle rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-xs font-bold" :class="isPlanComplete ? 'text-emeraldx' : 'text-amberx'"
+                x-text="isPlanComplete ? ui.map.routeCompletePrompt : ui.map.traceRoutePrompt"></div>
+              <div class="text-xs font-mono text-txt" x-text="plannedBreadcrumb"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Hidden by default; toggleable via DEBUG_TOOLS -->
+              <span x-show="debugShowMinutesCounter"
+                class="px-3 py-1.5 rounded-lg bg-surface border border-subtle text-xs font-bold meter-readout"
+                x-text="`${ui.map.routeEstimatedLabel}: ${plannedEstimatedMinutes} ${ui.map.minutesUnit}`"></span>
+              <button type="button" @click="undoPlanStep()" :disabled="!canUndoPlan"
+                class="px-3 py-2 rounded-lg bg-surface border border-subtle text-xs font-semibold hover:border-strong disabled:opacity-40"
+                x-text="ui.map.undoStepBtn"></button>
+              <button type="button" @click="clearPlan()" :disabled="!canUndoPlan"
+                class="px-3 py-2 rounded-lg bg-surface border border-subtle text-xs font-semibold hover:border-strong disabled:opacity-40"
+                x-text="ui.map.clearRouteBtn"></button>
+              <button type="button" @click="confirmAndDrive()" :disabled="!isPlanComplete"
+                class="px-4 py-2 rounded-lg font-extrabold text-xs transition"
+                :class="isPlanComplete ? 'bg-emeraldx text-black hover:opacity-90' : 'bg-surface text-muted border border-subtle opacity-45 cursor-not-allowed'"
+                x-text="ui.map.confirmRouteBtn"></button>
+            </div>
+          </div>
+
+          <div x-show="!isPlanComplete" class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-muted" x-text="ui.map.availableStreetsTitle"></h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <template x-for="street in availableStreets" :key="street.edgeId">
+                <button type="button" @click="addPlanNode(street.toNodeId)"
+                  class="text-left px-3.5 py-2.5 rounded-xl bg-elevated border transition flex items-center justify-between gap-2"
+                  :class="street.traffic ? 'border-crimsonx hover:bg-surface' : 'border-subtle hover:border-strong'">
+                  <div>
+                    <div class="font-bold text-sm" x-text="`${street.streetName} → ${street.toLabel}`"></div>
+                    <div x-show="street.traffic" class="text-xs font-bold text-crimsonx mt-0.5"
+                      x-text="`${ui.map.trafficKnownBadge}: ${street.traffic?.reason}`"></div>
+                  </div>
+                  <span x-show="debugShowMinutesCounter"
+                    class="px-2.5 py-1 rounded-lg text-xs font-black meter-readout shrink-0"
+                    :class="street.traffic ? 'bg-crimsonx text-black' : 'bg-amberx text-black'"
+                    x-text="`${street.travelMinutes} ${ui.map.minutesUnit}`"></span>
+                </button>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- RADIO HOST DIALOGUE MODAL WITH IMAGE PLACEHOLDER -->
+        <div x-show="radioModal" class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+          <div class="max-w-2xl w-full bg-surface border-2 border-strong rounded-2xl p-5 shadow-2xl space-y-4">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <!-- Radio Host Portrait (shows image if present, fallback placeholder if missing) -->
+              <div class="w-32 h-32 rounded-xl bg-elevated border border-subtle shrink-0 overflow-hidden flex items-center justify-center">
+                <img :src="radioModal?.avatarPath" :alt="radioModal?.hostName || ''"
+                  class="w-full h-full object-contain"
+                  x-on:load="$el.style.display='block'; $el.nextElementSibling.style.display='none'"
+                  x-on:error="$el.style.display='none'; $el.nextElementSibling.style.display='flex'" />
+                <div class="w-full h-full flex flex-col items-center justify-center p-2 text-center">
+                  <span class="text-[10px] font-bold text-amberx uppercase" x-text="radioModal?.hostName"></span>
+                  <span class="text-[10px] font-mono text-muted break-all mt-1" x-text="radioModal?.avatarPath"></span>
+                  <span class="text-[9px] text-skyx mt-0.5" x-text="radioModal?.recommendedSize"></span>
+                </div>
+              </div>
+              <div class="flex-1 space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded bg-amberx text-black text-xs font-black tracking-wide"
+                  x-text="radioModal?.stationName"></span>
+                <p class="text-base leading-relaxed text-txt" x-text="radioModal?.text"></p>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" @click="closeRadioModal()"
+                class="px-5 py-2 rounded-lg bg-amberx text-black font-extrabold text-xs tracking-wide hover:opacity-90"
+                x-text="ui.dialogue.radioCloseBtn"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: 3 ENDINGS SCREEN (No debug/flag logs) -->
+      <section x-show="phase === 'ending' && activeEnding"
+        class="flex-1 relative flex items-center justify-center warm-stage-backdrop overflow-hidden p-4">
+        <img :src="activeEnding?.bgPlaceholder" alt="" aria-hidden="true"
+          class="absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none"
+          x-on:load="$el.style.display='block'"
+          x-on:error="$el.style.display='none'" />
+        <div class="max-w-3xl w-full mx-auto relative z-10 bg-surface/92 border border-strong rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 backdrop-blur-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-elevated border text-xs font-extrabold"
+              :class="activeEnding?.id === 'ending_happy' ? 'border-emeraldx text-emeraldx' : activeEnding?.id === 'ending_bad' ? 'border-crimsonx text-crimsonx' : 'border-amberx text-amberx'"
+              x-text="activeEnding?.badge"></span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold" x-text="activeEnding?.title"></h2>
+
+          <div class="space-y-3 text-base leading-relaxed text-txt bg-elevated/70 p-4 rounded-xl border border-subtle">
+            <template x-for="(p, idx) in activeEnding?.lines || []" :key="idx">
+              <p x-text="p"></p>
+            </template>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-elevated border border-subtle rounded-xl p-4 text-sm">
+            <div>
+              <dt class="text-xs text-muted" x-text="ui.ending.finalWalletLabel"></dt>
+              <dd class="font-extrabold text-emeraldx meter-readout"
+                x-text="`${gameCfg.currencySymbol}${wallet.toFixed(2)} / ${gameCfg.currencySymbol}${targetMoney}`"></dd>
+            </div>
+            <div>
+              <dt class="text-xs text-muted" x-text="ui.ending.finalClockLabel"></dt>
+              <dd class="font-bold text-amberx meter-readout" x-text="clockFormatted"></dd>
+            </div>
+            <div>
+              <dt class="text-xs text-muted" x-text="ui.ending.tireStatusLabel"></dt>
+              <dd class="font-bold"
+                :class="tireRepaired ? 'text-emeraldx' : 'text-crimsonx'"
+                x-text="tireRepaired ? ui.ending.tireRepairedText : ui.ending.tireBrokenText"></dd>
+            </div>
+          </dl>
+
+          <div class="flex justify-end">
+            <button type="button" @click="restartShift()"
+              class="px-6 py-3 rounded-xl bg-amberx text-black font-extrabold text-sm hover:opacity-90"
+              x-text="ui.ending.replayBtn"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

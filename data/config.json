@@ -1,0 +1,133 @@
+{
+  "game": {
+    "title": "TaxiGrafo: Nochebuena",
+    "subtitle": "Turno del 23 de Diciembre",
+    "targetMoney": 150,
+    "startingMoney": 0,
+    "currencySymbol": "$",
+    "shiftStartMinutes": 1155,
+    "shiftEndMinutes": 1440,
+    "baseFare": 2.5,
+    "ratePerMinute": 0.55,
+    "detourDisputeMultiplier": 0.65,
+    "radioTimeCostMin": 3,
+    "tireRepairCost": 26,
+    "tireRepairTimeMin": 26,
+    "planningSecondsLimit": 20,
+    "timeoutPenaltyMinutes": 5,
+    "maxLoopEdgesPerStage": 7
+  },
+  "accessibility": {
+    "minRem": 0.875,
+    "maxRem": 1.375,
+    "stepRem": 0.125,
+    "defaultRem": 1.0
+  },
+  "placeholders": {
+    "driverAsset": {
+      "path": "./assets/img/characters/driver_{mood}.png",
+      "recommendedSize": "420x580 PNG sin fondo",
+      "roleLabel": "Tú (Taxista)"
+    },
+    "radioHostAsset": {
+      "path": "./assets/img/characters/radio_tito.png",
+      "recommendedSize": "320x320 PNG sin fondo",
+      "roleLabel": "Locutor Tito · FM 104.9"
+    },
+    "passengerAssetPattern": "./assets/img/characters/{id}_{mood}.png",
+    "passengerRecommendedSize": "420x580 PNG sin fondo",
+    "bgRecommendedSize": "1280x720 JPEG"
+  },
+  "ui": {
+    "skipToMain": "Saltar al contenido principal",
+    "controls": {
+      "fontDown": "A-",
+      "fontUp": "A+",
+      "fontDownLabel": "Reducir tamaño de texto",
+      "fontUpLabel": "Aumentar tamaño de texto",
+      "contrastToggle": "Alto contraste",
+      "soundOn": "Audio",
+      "soundOff": "Silencio",
+      "restart": "Reiniciar"
+    },
+    "hud": {
+      "clockLabel": "Reloj",
+      "walletLabel": "Meta",
+      "meterFareLabel": "Taxímetro",
+      "patienceLabel": "Paciencia",
+      "stageLabel": "Zona",
+      "radioBtn": "Poner Noticias / Radio",
+      "radioCostHint": "+3 min",
+      "planningTimerLabel": "Tiempo"
+    },
+    "titleScreen": {
+      "badge": "23 DE DICIEMBRE · 19:15 HS",
+      "headline": "Último turno antes de Nochebuena",
+      "pitch": "Necesitas reunir $150 antes de medianoche para el regalo de tu hija. Lee a cada pasajero, traza la ruta en menos de 20 segundos y usa la radio en zonas concurridas.",
+      "startBtn": "Arrancar el taxi",
+      "howToTitle": "Cómo funciona el turno",
+      "howToItems": [
+        "Cada pasajero recorre 3 zonas. Las calles cambian de tráfico y pesos en cada partida.",
+        "Tienes 20 segundos por mapa para trazar tu camino antes de arrancar el tramo.",
+        "Las zonas muy pobladas (como el Centro) esconden más atascos: la radio los revela antes de que caigas en ellos."
+      ]
+    },
+    "dialogue": {
+      "continueBtn": "CONTINUAR ▾",
+      "openMapBtn": "TRAZAR RUTA EN MAPA ▾",
+      "radioCloseBtn": "VOLVER AL MAPA ▾",
+      "chooseAttitudePrompt": "Elige cómo responder:",
+      "placeholderAssetTag": "FONDO",
+      "driverName": "TÚ (TAXISTA)"
+    },
+    "map": {
+      "title": "Trazado de Ruta",
+      "subtitle": "Traza tu camino completo hasta el destino antes de que acabe el tiempo",
+      "availableStreetsTitle": "Siguiente calle desde tu trazo",
+      "traceRoutePrompt": "Haz clic en el siguiente cruce del mapa o elige una calle abajo.",
+      "routeCompletePrompt": "¡Tramo trazado hasta la salida! Puedes arrancar.",
+      "tutorialHintBanner": "Tutorial: sigue la línea dorada punteada para tomar la ruta óptima.",
+      "radioTipPrompt": "Doña Marta te sugiere poner las noticias en la radio para ver los atascos del Centro.",
+      "abuseAllowedHint": "Este pasajero está distraído: puedes alargar el trayecto (vigila el reloj nocturno).",
+      "clockLimitWarning": "El reloj llega a medianoche: termina el trazo directo al destino.",
+      "undoStepBtn": "Deshacer",
+      "clearRouteBtn": "Limpiar",
+      "confirmRouteBtn": "Arrancar tramo",
+      "routeEstimatedLabel": "Estimado",
+      "trafficKnownBadge": "ATASCO",
+      "trafficNewAlert": "¡Atasco imprevisto en la calle!",
+      "timeoutAlert": "¡Se acabó el tiempo de trazo! Tomaste el desvío de emergencia.",
+      "radioAlertPrefix": "RADIO:",
+      "clueAlertPrefix": "PISTA:",
+      "minutesUnit": "min",
+      "secondsUnit": "s"
+    },
+    "debug": {
+      "autoOptimalBtn": "[DBG] Ruta perfecta",
+      "freezeTimerOnBtn": "[DBG] Reanudar 20s",
+      "freezeTimerOffBtn": "[DBG] Pausar 20s",
+      "toggleMinOnBtn": "[DBG] Ocultar min",
+      "toggleMinOffBtn": "[DBG] Ver min"
+    },
+    "summary": {
+      "title": "Carrera completada",
+      "routeRatingOptimal": "Ruta Perfecta",
+      "routeRatingGood": "Buena Ruta",
+      "routeRatingDetour": "Ruta Larga / Disputa",
+      "fareRow": "Taxímetro",
+      "tipRow": "Propina",
+      "totalTripRow": "Total viaje",
+      "timeRow": "Tiempo total",
+      "optimalRefRow": "Óptimo total",
+      "nextBtn": "Siguiente servicio ▾"
+    },
+    "ending": {
+      "replayBtn": "Jugar turno de nuevo",
+      "finalWalletLabel": "Dinero reunido",
+      "finalClockLabel": "Hora final",
+      "tireStatusLabel": "Estado del taxi",
+      "tireRepairedText": "Llanta reparada (Turno completo)",
+      "tireBrokenText": "Varado sin reparar llanta"
+    }
+  }
+}

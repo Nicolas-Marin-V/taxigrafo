@@ -1,0 +1,129 @@
+{
+  "industrial": {
+    "id": "industrial",
+    "name": "Zona Industrial",
+    "description": "Almacenes poco poblados, vapor de calderas y callejones sin salida.",
+    "bgPlaceholder": "./assets/img/bg/zone_industrial.jpeg",
+    "accentToken": "--zone-industrial",
+    "trafficDensity": 0.25,
+    "maxTrafficJams": 1,
+    "graph": {
+      "nodes": [
+        { "id": "i0", "label": "Empacadora Sur", "x": 95, "y": 205 },
+        { "id": "i1", "label": "Almacén Norte", "x": 275, "y": 115 },
+        { "id": "i_dead1", "label": "Muelle Cerrado", "x": 465, "y": 55 },
+        { "id": "i2", "label": "Av. Calderas", "x": 275, "y": 295 },
+        { "id": "i_dead2", "label": "Callejón Vapor", "x": 465, "y": 345 },
+        { "id": "i3", "label": "Puente Hierro", "x": 490, "y": 165 },
+        { "id": "i4", "label": "Salida Industrial", "x": 685, "y": 205 }
+      ],
+      "edges": [
+        { "id": "ie1", "from": "i0", "to": "i1", "streetName": "Calle de los Hornos", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Grúa cargando contenedores (+5 min)" },
+        { "id": "ie2", "from": "i0", "to": "i2", "streetName": "Av. Calderas Sur", "weight": 6, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Camión maniobrando (+5 min)" },
+        { "id": "ie3", "from": "i1", "to": "i_dead1", "streetName": "Muelle Sin Salida", "weight": 4, "trafficCandidate": false },
+        { "id": "ie4", "from": "i1", "to": "i3", "streetName": "Vía del Acero", "weight": 5, "trafficCandidate": true, "defaultTrafficDelay": 4, "defaultTrafficReason": "Control nocturno de carga (+4 min)" },
+        { "id": "ie5", "from": "i2", "to": "i3", "streetName": "Cruce Chimeneas", "weight": 5, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Vapor denso en calzada (+5 min)" },
+        { "id": "ie6", "from": "i2", "to": "i_dead2", "streetName": "Callejón del Vapor", "weight": 3, "trafficCandidate": false },
+        { "id": "ie7", "from": "i2", "to": "i4", "streetName": "Ruta de Carga", "weight": 10, "trafficCandidate": true, "defaultTrafficDelay": 6, "defaultTrafficReason": "Tráiler atravesado (+6 min)" },
+        { "id": "ie8", "from": "i3", "to": "i4", "streetName": "Salida del Puente", "weight": 4, "trafficCandidate": false }
+      ]
+    }
+  },
+  "residential": {
+    "id": "residential",
+    "name": "Zona Residencial",
+    "description": "Barrios navideños con tráfico vecinal moderado y parques.",
+    "bgPlaceholder": "./assets/img/bg/zone_residential.jpeg",
+    "accentToken": "--zone-residential",
+    "trafficDensity": 0.60,
+    "maxTrafficJams": 2,
+    "graph": {
+      "nodes": [
+        { "id": "r0", "label": "Entrada Barrio", "x": 95, "y": 200 },
+        { "id": "r1", "label": "Calle del Sauce", "x": 275, "y": 100 },
+        { "id": "r2", "label": "Paseo Los Olmos", "x": 275, "y": 300 },
+        { "id": "r3", "label": "Parque Vecinal", "x": 485, "y": 100 },
+        { "id": "r4", "label": "Fuente Central", "x": 485, "y": 225 },
+        { "id": "r5", "label": "Privada Pinos", "x": 485, "y": 340 },
+        { "id": "r6", "label": "Avenida Salida", "x": 685, "y": 200 }
+      ],
+      "edges": [
+        { "id": "re1", "from": "r0", "to": "r1", "streetName": "Calle del Sauce", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Feria vecinal navideña (+5 min)" },
+        { "id": "re2", "from": "r0", "to": "r2", "streetName": "Paseo Los Olmos", "weight": 5, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Coro de villancicos (+5 min)" },
+        { "id": "re3", "from": "r1", "to": "r3", "streetName": "Sendero del Parque", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Vehículo mal estacionado (+5 min)" },
+        { "id": "re4", "from": "r1", "to": "r4", "streetName": "Diagonal Fuente", "weight": 6, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Visita familiar en doble fila (+5 min)" },
+        { "id": "re5", "from": "r2", "to": "r4", "streetName": "Calle Rosales", "weight": 5, "trafficCandidate": true, "defaultTrafficDelay": 6, "defaultTrafficReason": "Reparto navideño (+6 min)" },
+        { "id": "re6", "from": "r2", "to": "r5", "streetName": "Privada Sin Salida", "weight": 3, "trafficCandidate": false },
+        { "id": "re7", "from": "r3", "to": "r6", "streetName": "Alameda Norte", "weight": 5, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Cruce saturado (+5 min)" },
+        { "id": "re8", "from": "r4", "to": "r6", "streetName": "Bajada Fuente", "weight": 5, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Paso estrecho (+5 min)" }
+      ]
+    }
+  },
+  "downtown": {
+    "id": "downtown",
+    "name": "Centro Urbano",
+    "description": "Zona muy poblada: cuadrícula iluminada con alta probabilidad de atascos.",
+    "bgPlaceholder": "./assets/img/bg/zone_downtown.jpeg",
+    "accentToken": "--zone-downtown",
+    "trafficDensity": 0.90,
+    "maxTrafficJams": 3,
+    "graph": {
+      "nodes": [
+        { "id": "d0", "label": "Plaza Norte", "x": 160, "y": 80 },
+        { "id": "d1", "label": "Av. Navidad", "x": 400, "y": 80 },
+        { "id": "d2", "label": "Torre del Reloj", "x": 640, "y": 80 },
+        { "id": "d3", "label": "Calle Teatro", "x": 160, "y": 205 },
+        { "id": "d4", "label": "Cruce Central", "x": 400, "y": 205 },
+        { "id": "d5", "label": "Galería Real", "x": 640, "y": 205 },
+        { "id": "d6", "label": "Entrada Sur", "x": 160, "y": 330 },
+        { "id": "d7", "label": "Mercado Flores", "x": 400, "y": 330 },
+        { "id": "d8", "label": "Bulevar Este", "x": 640, "y": 330 }
+      ],
+      "edges": [
+        { "id": "de1", "from": "d6", "to": "d3", "streetName": "Calle del Teatro Sur", "weight": 3, "trafficCandidate": true, "defaultTrafficDelay": 6, "defaultTrafficReason": "Obra nocturna (+6 min)" },
+        { "id": "de2", "from": "d3", "to": "d0", "streetName": "Calle del Teatro Norte", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Salida de función (+5 min)" },
+        { "id": "de3", "from": "d0", "to": "d1", "streetName": "Av. Navidad Oeste", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 6, "defaultTrafficReason": "Fila de coches (+6 min)" },
+        { "id": "de4", "from": "d1", "to": "d2", "streetName": "Av. Navidad Este", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 7, "defaultTrafficReason": "Trineo promocional varado (+7 min)" },
+        { "id": "de5", "from": "d6", "to": "d7", "streetName": "Calle Flores", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 6, "defaultTrafficReason": "Accidente de reparto (+6 min)" },
+        { "id": "de6", "from": "d7", "to": "d8", "streetName": "Bulevar Sur", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 6, "defaultTrafficReason": "Cola en estacionamiento (+6 min)" },
+        { "id": "de7", "from": "d3", "to": "d4", "streetName": "Transversal Central", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 6, "defaultTrafficReason": "Desfile de luces (+6 min)" },
+        { "id": "de8", "from": "d4", "to": "d5", "streetName": "Calle Galería", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Semáforo caído (+5 min)" },
+        { "id": "de9", "from": "d7", "to": "d4", "streetName": "Av. Comercio Sur", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Cruce peatonal saturado (+5 min)" },
+        { "id": "de10", "from": "d4", "to": "d1", "streetName": "Av. Comercio Norte", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 6, "defaultTrafficReason": "Obras de alumbrado (+6 min)" },
+        { "id": "de11", "from": "d8", "to": "d5", "streetName": "Diagonal Este Sur", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Taxi averiado (+5 min)" },
+        { "id": "de12", "from": "d5", "to": "d2", "streetName": "Subida del Reloj", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Furgoneta en doble fila (+5 min)" }
+      ]
+    }
+  },
+  "suburbs": {
+    "id": "suburbs",
+    "name": "Suburbios Norte",
+    "description": "Rondas arboladas tranquilas, glorietas silenciosas y miradores.",
+    "bgPlaceholder": "./assets/img/bg/zone_suburbs.jpeg",
+    "accentToken": "--zone-suburbs",
+    "trafficDensity": 0.35,
+    "maxTrafficJams": 1,
+    "graph": {
+      "nodes": [
+        { "id": "s0", "label": "Puente Norte", "x": 95, "y": 200 },
+        { "id": "s1", "label": "Ronda Abetos", "x": 285, "y": 115 },
+        { "id": "s2", "label": "Camino Lago", "x": 285, "y": 285 },
+        { "id": "s5", "label": "Mirador Pino", "x": 490, "y": 75 },
+        { "id": "s3", "label": "Glorieta Alta", "x": 490, "y": 200 },
+        { "id": "s6", "label": "Plaza Sauces", "x": 490, "y": 325 },
+        { "id": "s4", "label": "Colina Cedro", "x": 685, "y": 200 }
+      ],
+      "edges": [
+        { "id": "se1", "from": "s0", "to": "s1", "streetName": "Ronda Abetos", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Hielo en subida (+5 min)" },
+        { "id": "se2", "from": "s0", "to": "s2", "streetName": "Camino del Lago", "weight": 6, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Escarcha en la curva (+5 min)" },
+        { "id": "se3", "from": "s1", "to": "s3", "streetName": "Acceso Glorieta", "weight": 5, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Control nocturno (+5 min)" },
+        { "id": "se4", "from": "s2", "to": "s3", "streetName": "Subida del Lago", "weight": 5, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Rama caída (+5 min)" },
+        { "id": "se5", "from": "s3", "to": "s4", "streetName": "Colina Cedro", "weight": 4, "trafficCandidate": true, "defaultTrafficDelay": 5, "defaultTrafficReason": "Camión basura (+5 min)" },
+        { "id": "se6", "from": "s1", "to": "s5", "streetName": "Paseo Mirador", "weight": 5, "trafficCandidate": true, "defaultTrafficDelay": 4, "defaultTrafficReason": "Niebla espesa (+4 min)" },
+        { "id": "se7", "from": "s5", "to": "s4", "streetName": "Bajada Mirador", "weight": 6, "trafficCandidate": false },
+        { "id": "se8", "from": "s2", "to": "s6", "streetName": "Ronda Sauces", "weight": 5, "trafficCandidate": true, "defaultTrafficDelay": 4, "defaultTrafficReason": "Vecinos brindando (+4 min)" },
+        { "id": "se9", "from": "s6", "to": "s4", "streetName": "Subida Sauces", "weight": 6, "trafficCandidate": false }
+      ]
+    }
+  }
+}

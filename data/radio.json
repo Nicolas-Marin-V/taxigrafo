@@ -1,0 +1,24 @@
+{
+  "stationName": "FM 104.9 · Radio Nochebuena",
+  "hostName": "Locutor Tito",
+  "trafficTemplates": [
+    "Noticias de última hora con Tito en {zone}: ¡Atención conductores! Se reporta congestión fuerte en {street} por {reason}. Eviten ese tramo si llevan prisa.",
+    "Boletín vial de FM 104.9 para {zone}: Nos avisan de un embotellamiento en {street} ({reason}). Ya lo marcamos en tu mapa táctico.",
+    "Alerta de tráfico en {zone}: Circulación muy lenta en {street} debido a {reason}. Busquen rutas alternas en la zona."
+  ],
+  "clearZoneLine": "Aquí Tito en FM 104.9: Por ahora no hay más reportes nuevos en esta zona, ¡disfruten de nuestros villancicos navideños!",
+  "fillerBulletins": [
+    {
+      "id": "rad_ad_turron",
+      "text": "Cuña navideña: 'Turrones Don Piedra: tan duros que sirven de cuña si se te pincha la llanta'. ¡Compra dos y llévate un empaste dental gratis!"
+    },
+    {
+      "id": "rad_joke_santa",
+      "text": "Chascarrillo nocturno de Tito: ¿Por qué el taxista no discute con el GPS en diciembre? Porque ambos están igual de perdidos pero uno cobra por minuto."
+    },
+    {
+      "id": "rad_ad_ponche",
+      "text": "Publicidad de Tito: 'Ponche El Relámpago: te quita el frío y te hace creer que cada glorieta es una montaña rusa'."
+    }
+  ]
+}

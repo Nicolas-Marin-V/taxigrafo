@@ -1,0 +1,510 @@
+{
+  "levels": [
+    {
+      "id": "level_0_abuelita",
+      "order": 0,
+      "title": "Nivel 0: Doña Marta",
+      "subtitle": "Tutorial · 3 Zonas (Industrial → Residencial → Centro)",
+      "isTutorial": true,
+      "passenger": {
+        "id": "abuelita",
+        "name": "Doña Marta",
+        "role": "Pasajera · Vecina",
+        "archetype": "tutorial",
+        "initialPatience": 85,
+        "maxOptimalTip": 12,
+        "secondBestTip": 4,
+        "detourTip": 0,
+        "allowMeterAbuse": false,
+        "alwaysAllowCycles": false,
+        "patienceDropPerExtraMin": 8,
+        "avatarPlaceholder": "./assets/img/characters/abuelita_{mood}.png"
+      },
+      "stages": [
+        {
+          "stageIndex": 0,
+          "zoneId": "industrial",
+          "teaches": "taximeter",
+          "startNode": "i0",
+          "endNode": "i4",
+          "forceTrafficCount": 0,
+          "intro": [
+            { "speaker": "passenger", "mood": "happy", "text": "¡Gracias por recogerme aquí en la Zona Industrial, mijo! Qué frío hace hoy 23 de diciembre." },
+            { "speaker": "driver", "mood": "neutral", "text": "Suba tranquila, señora. Enciendo el taxímetro: necesito juntar $150 antes de medianoche para el regalo de mi hija." },
+            { "speaker": "passenger", "mood": "neutral", "text": "Ese taxímetro cobra por cada minuto de viaje. Esta zona tiene callejones sin salida marcados en rojo: te señalaré en el mapa el camino óptimo para que lo sigas." }
+          ],
+          "attitudes": [
+            {
+              "id": "talkative",
+              "label": "\"¡Con ganas, señora! Esos tamales huelen a pura Navidad.\"",
+              "patienceDelta": 10,
+              "setsFlag": "abuelita_historia_regalo",
+              "tipBonusIfOptimal": 2,
+              "lines": [
+                { "speaker": "driver", "mood": "happy", "text": "¡Con ganas, señora! Esos tamales huelen a pura Navidad." },
+                { "speaker": "passenger", "mood": "happy", "text": "¡Qué amable eres! Son para mi nieta. Vamos, abre el mapa y sigue la línea dorada para salir de aquí." }
+              ]
+            },
+            {
+              "id": "grumpy",
+              "label": "\"Noche pesada y poca paciencia. Espero que no haya cortes.\"",
+              "patienceDelta": -5,
+              "setsFlag": "abuelita_aviso_poblado",
+              "lines": [
+                { "speaker": "driver", "mood": "grumpy", "text": "Noche pesada y poco margen. Solo espero que no haya atascos." },
+                { "speaker": "passenger", "mood": "grumpy", "text": "Aquí en la zona industrial casi nunca hay tráfico, el problema viene en las zonas muy pobladas. Traza la salida por la línea dorada." }
+              ]
+            },
+            {
+              "id": "quiet",
+              "label": "\"Póngase cómoda, enseguida trazo la salida.\"",
+              "patienceDelta": 5,
+              "setsFlag": "abuelita_viaje_tranquilo",
+              "lines": [
+                { "speaker": "driver", "mood": "neutral", "text": "Póngase cómoda, señora. Enseguida trazo la salida." },
+                { "speaker": "passenger", "mood": "neutral", "text": "Así me gusta. Sigue la guía dorada del mapa para no perderte en los callejones." }
+              ]
+            }
+          ],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "¡Qué limpio saliste! El taxímetro subió lo justo sin desperdiciar minutos." },
+            "suboptimal": { "speaker": "passenger", "mood": "worried", "text": "Nos dimos un rodeo por los almacenes... Recuerda que los clientes impacientes no pagan por vueltas innecesarias." }
+          }
+        },
+        {
+          "stageIndex": 1,
+          "zoneId": "residential",
+          "teaches": "tips",
+          "startNode": "r0",
+          "endNode": "r6",
+          "forceTrafficCount": 0,
+          "intro": [
+            { "speaker": "passenger", "mood": "neutral", "text": "Entramos a la Zona Residencial. Aquí es donde entiendes la propina, mijo." },
+            { "speaker": "driver", "mood": "neutral", "text": "¿La propina baja si tardo demasiado?" },
+            { "speaker": "passenger", "mood": "happy", "text": "Exacto: si eliges la ruta más rápida proteges mi paciencia y recibes propina completa. Sigue la guía en el mapa." }
+          ],
+          "attitudes": [],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "¡Impecable! Así se gana una buena propina navideña." },
+            "suboptimal": { "speaker": "passenger", "mood": "worried", "text": "Ese desvío me puso un poco nerviosa. Con alguien con prisa perderías toda la propina." }
+          }
+        },
+        {
+          "stageIndex": 2,
+          "zoneId": "downtown",
+          "teaches": "radio",
+          "startNode": "d6",
+          "endNode": "d2",
+          "forceTrafficCount": 2,
+          "allowRadioTutorialHighlight": true,
+          "intro": [
+            { "speaker": "passenger", "mood": "worried", "text": "Último tramo: el Centro Urbano. Ten mucho cuidado: la radio es especialmente útil en zonas muy pobladas como esta, donde los atascos aparecen de golpe." },
+            { "speaker": "driver", "mood": "neutral", "text": "¿Entonces pongo las noticias antes de trazar la ruta por la cuadrícula?" },
+            { "speaker": "passenger", "mood": "happy", "text": "¡Sí! Escuchar la radio cuesta 3 minutos del reloj, pero Tito reportará accidentes reales en el mapa para que los esquives." }
+          ],
+          "attitudes": [],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "¡Llegamos a tiempo y con los tamales calientes! Ya sabes cómo leer el mapa, el taxímetro y la radio." },
+            "suboptimal": { "speaker": "passenger", "mood": "grumpy", "text": "Llegamos, aunque tardamos más por el Centro. Usa la radio en las zonas pobladas con los próximos clientes." }
+          }
+        }
+      ]
+    },
+    {
+      "id": "level_1_escritor",
+      "order": 1,
+      "title": "Nivel 1: Mateo",
+      "subtitle": "El Escritor · 3 Zonas (Centro → Suburbios → Residencial)",
+      "isTutorial": false,
+      "passenger": {
+        "id": "escritor",
+        "name": "Mateo (El Escritor)",
+        "role": "Pasajero · Novelista disperso",
+        "archetype": "distracted_abuser",
+        "initialPatience": 90,
+        "maxOptimalTip": 6,
+        "secondBestTip": 6,
+        "detourTip": 4,
+        "allowMeterAbuse": true,
+        "alwaysAllowCycles": false,
+        "patienceDropPerExtraMin": 1,
+        "avatarPlaceholder": "./assets/img/characters/escritor_{mood}.png"
+      },
+      "stages": [
+        {
+          "stageIndex": 0,
+          "zoneId": "downtown",
+          "startNode": "d0",
+          "endNode": "d8",
+          "intro": [
+            { "speaker": "passenger", "mood": "happy", "text": "¡Por fin un taxi! Voy a una editorial en Residencial, pero tengo la cabeza hirviendo con el capítulo final de mi novela." },
+            { "speaker": "driver", "mood": "neutral", "text": "Suba tranquilo. ¿Tiene prisa o vamos a su ritmo?" },
+            { "speaker": "passenger", "mood": "neutral", "text": "Depende de si logro concentrarme para dictar mis ideas en la grabadora..." }
+          ],
+          "attitudes": [
+            {
+              "id": "talkative",
+              "label": "\"¡Cuénteme de qué trata el capítulo final! Me encantan las novelas.\"",
+              "patienceDelta": -10,
+              "setsFlag": "escritor_interrumpido",
+              "lines": [
+                { "speaker": "driver", "mood": "happy", "text": "¡Cuénteme ese final! Así se nos hace más ameno el Centro." },
+                { "speaker": "passenger", "mood": "worried", "text": "Eh... si me hablas ahora se me va la idea. Mejor ve directo sin dar rodeos para que alcance a anotarlo." }
+              ]
+            },
+            {
+              "id": "quiet",
+              "label": "\"Entendido, conduzco suave y en silencio para que no pierda el hilo.\"",
+              "patienceDelta": 10,
+              "setsFlag": "escritor_absorbido",
+              "unlocksCycles": true,
+              "tipBonusIfOptimal": 4,
+              "lines": [
+                { "speaker": "driver", "mood": "neutral", "text": "Entendido, conduzco suave y sin interrumpir para que no pierda el hilo." },
+                { "speaker": "passenger", "mood": "happy", "text": "¡Genial, gracias! Con este silencio puedo sumergirme en mi borrador... ni me fijaré por dónde vamos." }
+              ]
+            },
+            {
+              "id": "grumpy",
+              "label": "\"Yo manejo y usted cállese, que hoy hay demasiado tráfico.\"",
+              "patienceDelta": -20,
+              "setsFlag": "escritor_enojado",
+              "lines": [
+                { "speaker": "driver", "mood": "grumpy", "text": "Yo manejo y usted a lo suyo, que hoy la calle está imposible." },
+                { "speaker": "passenger", "mood": "grumpy", "text": "Vaya modales... Por si acaso estaré mirando el taxímetro todo el camino. Sin rodeos." }
+              ]
+            }
+          ],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "neutral", "text": "¿Ya cruzamos el Centro? Qué rápido." },
+            "suboptimal": { "speaker": "passenger", "mood": "happy", "text": "Qué paseo tan inspirador por el Centro. Ni me di cuenta de cuánto subió el taxímetro." }
+          }
+        },
+        {
+          "stageIndex": 1,
+          "zoneId": "suburbs",
+          "startNode": "s0",
+          "endNode": "s4",
+          "intro": [
+            { "speaker": "passenger", "mood": "neutral", "text": "Suburbios Norte... Esas luces entre los pinos son oro puro para la escena del epílogo." }
+          ],
+          "attitudes": [],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "neutral", "text": "Directo a Colina Cedro. Corto y conciso." },
+            "suboptimal": { "speaker": "passenger", "mood": "happy", "text": "¡Esa vuelta larga me dio la frase exacta que buscaba!" }
+          }
+        },
+        {
+          "stageIndex": 2,
+          "zoneId": "residential",
+          "startNode": "r0",
+          "endNode": "r6",
+          "intro": [
+            { "speaker": "passenger", "mood": "happy", "text": "Última zona: Residencial. Ya casi tengo el cierre completo en la grabadora." }
+          ],
+          "attitudes": [],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "Llegamos enseguida. Toma tu pago." },
+            "suboptimal": { "speaker": "passenger", "mood": "happy", "text": "¡Lo tengo! Terminé el capítulo justo al frenar. Aquí tienes tu tarifa completa." }
+          }
+        }
+      ]
+    },
+    {
+      "id": "level_2_prisa",
+      "order": 2,
+      "title": "Nivel 2: Rodrigo",
+      "subtitle": "El Hombre con Mucha Prisa · 3 Zonas (Residencial → Centro → Suburbios)",
+      "isTutorial": false,
+      "passenger": {
+        "id": "prisa",
+        "name": "Rodrigo (Con Prisa)",
+        "role": "Pasajero · Cita retrasada",
+        "archetype": "strict_fast",
+        "initialPatience": 70,
+        "maxOptimalTip": 26,
+        "secondBestTip": 7,
+        "detourTip": 0,
+        "allowMeterAbuse": false,
+        "alwaysAllowCycles": false,
+        "patienceDropPerExtraMin": 12,
+        "avatarPlaceholder": "./assets/img/characters/prisa_{mood}.png"
+      },
+      "stages": [
+        {
+          "stageIndex": 0,
+          "zoneId": "residential",
+          "startNode": "r0",
+          "endNode": "r6",
+          "intro": [
+            { "speaker": "passenger", "mood": "worried", "text": "¡ARRANCA, ARRANCA! Llego veinte minutos tarde a mi cita con Lucía y me va a matar si no cruzo toda la ciudad ya." },
+            { "speaker": "driver", "mood": "neutral", "text": "Calma, señor. Voy a revisar el mapa antes de pisar el acelerador." },
+            { "speaker": "passenger", "mood": "grumpy", "text": "Si llegamos en tiempo récord te suelto una propinaza, pero como caigamos en un atasco o des rodeos, ¡te quedas sin nada!" }
+          ],
+          "attitudes": [
+            {
+              "id": "talkative",
+              "label": "\"Respire hondo y cuénteme cómo es Lucía mientras buscamos el mejor atajo.\"",
+              "patienceDelta": 10,
+              "setsFlag": "rodrigo_historia_lucia",
+              "tipBonusIfOptimal": 3,
+              "lines": [
+                { "speaker": "driver", "mood": "happy", "text": "Respire hondo, amigo. Cuénteme cómo es Lucía mientras salimos volando." },
+                { "speaker": "passenger", "mood": "happy", "text": "¡Es nuestra primera cita formal en Colina Cedro! Gracias por escuchar, me quitas algo de presión. ¡Vamos por la ruta más corta!" }
+              ]
+            },
+            {
+              "id": "quiet",
+              "label": "\"Sujétese. Voy directo al mapa sin perder un segundo.\"",
+              "patienceDelta": 0,
+              "setsFlag": "rodrigo_enfocado",
+              "lines": [
+                { "speaker": "driver", "mood": "neutral", "text": "Sujétese. Voy directo al mapa sin perder un segundo." },
+                { "speaker": "passenger", "mood": "neutral", "text": "Perfecto, manos al volante y elige el camino más rápido." }
+              ]
+            },
+            {
+              "id": "grumpy",
+              "label": "\"Sin gritos en mi taxi o se baja aquí mismo.\"",
+              "patienceDelta": -20,
+              "setsFlag": "rodrigo_tenso",
+              "lines": [
+                { "speaker": "driver", "mood": "grumpy", "text": "Baje la voz en mi taxi si quiere que lleguemos enteros." },
+                { "speaker": "passenger", "mood": "grumpy", "text": "Ugh, lo que me faltaba... solo acelera de una vez." }
+              ]
+            }
+          ],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "¡ESO ES! Salimos de Residencial volando. ¡Cuidado en el Centro!" },
+            "suboptimal": { "speaker": "passenger", "mood": "grumpy", "text": "¡Perdimos minutos preciosos ahí atrás! El reloj corre, hombre." }
+          }
+        },
+        {
+          "stageIndex": 1,
+          "zoneId": "downtown",
+          "startNode": "d6",
+          "endNode": "d2",
+          "intro": [
+            { "speaker": "passenger", "mood": "worried", "text": "¡El Centro está repleto de tráfico esta noche! Si no estás seguro, pon la radio antes de meterte a ciegas." }
+          ],
+          "attitudes": [],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "¡Esquivamos todos los bloqueos del Centro! Solo queda Suburbios." },
+            "suboptimal": { "speaker": "passenger", "mood": "grumpy", "text": "¡No puede ser que nos comiéramos ese retraso en el Centro! ¡Lucía me va a colgar!" }
+          }
+        },
+        {
+          "stageIndex": 2,
+          "zoneId": "suburbs",
+          "startNode": "s0",
+          "endNode": "s4",
+          "intro": [
+            { "speaker": "passenger", "mood": "worried", "text": "¡Último tramo en Suburbios hasta Colina Cedro! ¡No falles ahora!" }
+          ],
+          "attitudes": [],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "¡LO LOGRASTE! Llego justo a tiempo. ¡Toma esta propinaza navideña!" },
+            "suboptimal": { "speaker": "passenger", "mood": "grumpy", "text": "Demasiado tarde... ya pasaron quince minutos de la hora. Toma lo mínimo y da gracias." }
+          }
+        }
+      ]
+    },
+    {
+      "id": "level_3_enfadada",
+      "order": 3,
+      "title": "Nivel 3: Lucía",
+      "subtitle": "La Mujer Enfadada · 3 Zonas (Suburbios → Centro → Residencial)",
+      "isTutorial": false,
+      "passenger": {
+        "id": "enfadada",
+        "name": "Lucía (Enfadada)",
+        "role": "Pasajera · Cita frustrada",
+        "archetype": "strict_fast",
+        "initialPatience": 60,
+        "maxOptimalTip": 18,
+        "secondBestTip": 6,
+        "detourTip": 0,
+        "allowMeterAbuse": false,
+        "alwaysAllowCycles": false,
+        "patienceDropPerExtraMin": 12,
+        "avatarPlaceholder": "./assets/img/characters/enfadada_{mood}.png"
+      },
+      "stages": [
+        {
+          "stageIndex": 0,
+          "zoneId": "suburbs",
+          "startNode": "s4",
+          "endNode": "s0",
+          "intro": [
+            { "speaker": "passenger", "mood": "grumpy", "text": "A Entrada Barrio en Zona Residencial, por favor. Y ni se te ocurra dar un solo rodeo." },
+            { "speaker": "driver", "mood": "neutral", "text": "Claro, señorita. Va directo." },
+            { "speaker": "passenger", "mood": "grumpy", "text": "Estoy furiosa... llevo toda la noche congelándome aquí en Colina Cedro." }
+          ],
+          "attitudes": [
+            {
+              "id": "talkative",
+              "label": "\"¿Qué le pasó? Cuénteme si quiere desahogarse, así se pasa el mal rato.\"",
+              "patienceDelta": -10,
+              "setsFlag": "lucia_molesta_charla",
+              "lines": [
+                { "speaker": "driver", "mood": "happy", "text": "¿Qué le pasó, señorita? Si quiere desahogarse aquí la escucho." },
+                { "speaker": "passenger", "mood": "grumpy", "text": "No necesito un psicólogo improvisado, necesito llegar a mi casa rápido. Conduce y ya." }
+              ]
+            },
+            {
+              "id": "quiet",
+              "label": "\"...\" (Asentir en silencio, ajustar el espejo y respetar su espacio).",
+              "patienceDelta": 15,
+              "setsFlag": "lucia_desahogada",
+              "tipBonusIfOptimal": 6,
+              "lines": [
+                { "speaker": "driver", "mood": "neutral", "text": "(Asientes en silencio, pones calefacción y le das espacio sin interrumpir)." },
+                { "speaker": "passenger", "mood": "neutral", "text": "...Gracias por no hacer preguntas tontas. ¿Sabes? Quedé con un tal Rodrigo para cenar y llegó tarde por el tráfico del Centro. Al menos tú sí conduces con respeto." }
+              ]
+            },
+            {
+              "id": "grumpy",
+              "label": "\"Los dramas personales se quedan fuera del taxi.\"",
+              "patienceDelta": -20,
+              "setsFlag": "lucia_furiosa",
+              "lines": [
+                { "speaker": "driver", "mood": "grumpy", "text": "Mire, los dramas de la noche no pagan la gasolina." },
+                { "speaker": "passenger", "mood": "grumpy", "text": "¡Estupendo! Solo faltaba un taxista grosero. Llévame rápido y sin un solo desvío." }
+              ]
+            }
+          ],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "neutral", "text": "Bien, saliste rápido de Suburbios. Sigamos igual por el Centro." },
+            "suboptimal": { "speaker": "passenger", "mood": "grumpy", "text": "¡Te dije que nada de rodeos! ¿También me vas a hacer perder el tiempo tú?" }
+          }
+        },
+        {
+          "stageIndex": 1,
+          "zoneId": "downtown",
+          "startNode": "d2",
+          "endNode": "d6",
+          "intro": [
+            { "speaker": "passenger", "mood": "neutral", "text": "Cruzamos el Centro de vuelta hacia el sur. Más te vale evitar las calles bloqueadas." }
+          ],
+          "attitudes": [],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "Qué buena mano al volante en el Centro. Ya solo falta entrar a mi barrio." },
+            "suboptimal": { "speaker": "passenger", "mood": "grumpy", "text": "Otro atasco innecesario. Ya casi no me queda paciencia." }
+          }
+        },
+        {
+          "stageIndex": 2,
+          "zoneId": "residential",
+          "startNode": "r6",
+          "endNode": "r0",
+          "intro": [
+            { "speaker": "passenger", "mood": "neutral", "text": "Último tramo en Zona Residencial hasta Entrada Barrio." }
+          ],
+          "attitudes": [],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "Gracias por traerme en paz y sin rodeos. Toma tu pago y una buena propina." },
+            "suboptimal": { "speaker": "passenger", "mood": "grumpy", "text": "Al fin llegamos. Qué noche más larga... toma tu tarifa y listo." }
+          }
+        }
+      ]
+    },
+    {
+      "id": "level_4_borracho",
+      "order": 4,
+      "title": "Nivel 4: Don Beto",
+      "subtitle": "El Hombre Borracho · 3 Zonas (Residencial → Industrial → Suburbios)",
+      "isTutorial": false,
+      "passenger": {
+        "id": "borracho",
+        "name": "Don Beto (Ebrio)",
+        "role": "Pasajero · Última carrera",
+        "archetype": "distracted_abuser",
+        "initialPatience": 100,
+        "maxOptimalTip": 3,
+        "secondBestTip": 3,
+        "detourTip": 3,
+        "allowMeterAbuse": true,
+        "alwaysAllowCycles": true,
+        "patienceDropPerExtraMin": 0,
+        "avatarPlaceholder": "./assets/img/characters/borracho_{mood}.png"
+      },
+      "stages": [
+        {
+          "stageIndex": 0,
+          "zoneId": "residential",
+          "startNode": "r0",
+          "endNode": "r6",
+          "intro": [
+            { "speaker": "passenger", "mood": "happy", "text": "¡Hic! ¡Feliz Año Nuevo, capitán del barco! Lléveme hasta Colina Cedro en Suburbios." },
+            { "speaker": "driver", "mood": "neutral", "text": "Ya casi es medianoche, señor. Si no llego antes de las 00:00 cerrarán la juguetería." },
+            { "speaker": "passenger", "mood": "happy", "text": "¿La hora? ¡Eso es invento de los relojes! Usted dé vueltas si quiere mientras no se le haga tarde..." }
+          ],
+          "attitudes": [
+            {
+              "id": "talkative",
+              "label": "\"¡Eso es, capitán! Disfrute las luces navideñas del barrio.\"",
+              "patienceDelta": 0,
+              "setsFlag": "beto_paseo_turistico",
+              "lines": [
+                { "speaker": "driver", "mood": "happy", "text": "¡Claro que sí, capitán! Disfrute las luces del barrio." },
+                { "speaker": "passenger", "mood": "happy", "text": "¡Viva el ponche! Qué bonitas dan vueltas las farolas..." }
+              ]
+            },
+            {
+              "id": "quiet",
+              "label": "\"En marcha hacia Suburbios.\"",
+              "patienceDelta": 0,
+              "setsFlag": "beto_silencio",
+              "lines": [
+                { "speaker": "driver", "mood": "neutral", "text": "En marcha hacia Suburbios." },
+                { "speaker": "passenger", "mood": "happy", "text": "Mmm... qué suave va el taxi..." }
+              ]
+            },
+            {
+              "id": "grumpy",
+              "label": "\"Recuéstese y no me manche el asiento.\"",
+              "patienceDelta": 0,
+              "setsFlag": "beto_dormido",
+              "lines": [
+                { "speaker": "driver", "mood": "grumpy", "text": "Cierre los ojos y ni se le ocurra manchar la tapicería." },
+                { "speaker": "passenger", "mood": "neutral", "text": "Zzz... sí, señor comandante... zzz..." }
+              ]
+            }
+          ],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "¡Hic! ¿Ya salimos del barrio? Qué rápido vuela este trineo." },
+            "suboptimal": { "speaker": "passenger", "mood": "happy", "text": "¡Mira, pasamos dos veces por el mismo árbol! Me encanta ese árbol..." }
+          }
+        },
+        {
+          "stageIndex": 1,
+          "zoneId": "industrial",
+          "startNode": "i0",
+          "endNode": "i4",
+          "intro": [
+            { "speaker": "passenger", "mood": "happy", "text": "¡Cuántos almacenes y callejones! Aquí puedes exprimir unos dólares extra si el reloj te deja..." }
+          ],
+          "attitudes": [],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "neutral", "text": "Zzz... directo al puente de hierro..." },
+            "suboptimal": { "speaker": "passenger", "mood": "happy", "text": "¡Qué bonito callejón sin salida! El taxímetro hace música..." }
+          }
+        },
+        {
+          "stageIndex": 2,
+          "zoneId": "suburbs",
+          "startNode": "s0",
+          "endNode": "s4",
+          "intro": [
+            { "speaker": "passenger", "mood": "happy", "text": "¡Última zona, Suburbios! Calcula bien el reloj antes de las 00:00 y llegamos a Colina Cedro." }
+          ],
+          "attitudes": [],
+          "afterDialogue": {
+            "optimal": { "speaker": "passenger", "mood": "happy", "text": "¡Llegamos! Aquí tienes toda tu tarifa, campeón. ¡Feliz Navidad!" },
+            "suboptimal": { "speaker": "passenger", "mood": "happy", "text": "¡Qué paseazo! Aquí tienes tu pago completo. ¡Feliz Navidad!" }
+          }
+        }
+      ]
+    }
+  ]
+}
