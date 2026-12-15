@@ -253,3 +253,11 @@ function arraysEqual(a, b) {
   }
   return true;
 }
+
+
+//En el Tutorial (Nivel 0):
+//delta = Math.floor(this.rng() * 2) → suma 0 o +1 minuto.
+//En los Niveles 1 a 4:
+//delta = Math.floor(this.rng() * 4) - 1 → suma -1, 0, +1 o +2 minutos.
+//Límite de seguridad:
+//El peso final se acota con Math.max(2, Math.min(11, e.weight + delta)) para que ninguna calle baje de 2 min ni pase de 11 min.

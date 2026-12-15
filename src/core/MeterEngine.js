@@ -136,3 +136,10 @@ export class MeterEngine {
 function roundMoney(value) {
   return Math.round(value * 100) / 100;
 }
+
+
+//Si tripMinutes <= c1 (Óptima): maxOptimalTip + bonusTipModifier
+//Si c1 < tripMinutes <= c2 (Buena): secondBestTip + Math.floor(bonusTipModifier / 2)
+//Si tripMinutes > c2 (Desvío):
+//Con abuseActive === true : detourTip + bonusTipModifier
+//Con abuseActive === false : $0 (y la tarifa se multiplica por 0.65).
